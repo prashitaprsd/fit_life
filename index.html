@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b27"><meta name="description" content="FIT LIFE workout, nutrition and wellness tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FIT LIFE — Your wellness companion</title>
+<style>
+:root{--ink:#172b27;--ink2:#243b35;--gold:#c6a36a;--bg:#f5f5f1;--card:#fff;--muted:#75817b;--line:#e5e8e3;--green:#397d68;--red:#b95c51;--shadow:0 10px 30px #172b2710}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#26342e;font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;min-height:100vh}
+header{background:var(--ink);color:white;padding:22px clamp(16px,4vw,42px) 18px;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px #0002}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--gold);display:grid;place-items:center;color:var(--ink);font-size:22px;font-weight:900}.brand strong{letter-spacing:2px;font-size:18px}.brand small{display:block;color:#c6d1ca;font-size:10px;letter-spacing:1.5px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.welcome{margin:22px 0 14px}.welcome h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:0 0 7px}.welcome p{color:#c6d1ca;margin:0}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 0;scrollbar-width:none}nav button{white-space:nowrap;border:1px solid #ffffff22;background:transparent;color:#dbe3de;border-radius:999px;padding:9px 14px;font-size:13px}nav button.active{background:#fff;color:var(--ink);border-color:white;font-weight:700}
+main{padding:26px clamp(14px,3vw,32px) 60px}.page{display:none}.page.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 18px}.section-head h2{font-size:24px;margin:0}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.metric{min-height:128px}.metric .label{font-size:12px;color:var(--muted)}.metric .value{font-size:27px;font-weight:750;letter-spacing:-.7px;margin:8px 0 2px}.metric .hint{font-size:11px;color:var(--muted)}.icon{font-size:19px;margin-bottom:7px}.hero{background:linear-gradient(130deg,#172b27,#34564a);color:white;border:0}.hero .sub{color:#d3ddd6}.hero .value{font-size:38px}.progress{height:8px;background:#e9ece7;border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--gold);border-radius:99px}.hero .progress{background:#ffffff30}.hero .progress span{background:#d9bd8a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:12px}.btn{border:0;background:var(--ink);color:white;border-radius:11px;padding:10px 15px;font-weight:650}.btn.gold{background:var(--gold);color:var(--ink)}.btn.light{background:#eef1ed;color:var(--ink)}.btn.danger{background:#faeeec;color:var(--red)}.btn.small{font-size:12px;padding:7px 10px}.btn:disabled{opacity:.4;cursor:not-allowed}
+label{display:block;font-size:12px;font-weight:650;color:#5e6a63;margin:0 0 5px}input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:white;color:#24342d;outline:none}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #397d6818}.field{display:grid;gap:5px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.muted{color:var(--muted)}.pill{display:inline-flex;padding:5px 9px;border-radius:99px;background:#edf3ef;color:#397d68;font-size:11px;font-weight:700}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block;font-size:14px}.item small{color:var(--muted)}.exercise{display:grid;grid-template-columns:100px 1fr;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise-art{height:82px;border-radius:13px;background:linear-gradient(145deg,#e9eee8,#dce6de);display:grid;place-items:center;font-size:33px}.setrow{display:grid;grid-template-columns:48px 1fr 1fr 76px;gap:8px;align-items:end;padding:9px 0;border-bottom:1px solid var(--line)}.setrow input{padding:8px}.setrow .check{width:22px;height:22px;accent-color:var(--green)}.sethead{display:grid;grid-template-columns:48px 1fr 1fr 76px;gap:8px;font-size:11px;color:var(--muted);padding:8px 0}.tabswitch{display:flex;gap:7px;flex-wrap:wrap}.tabswitch button{border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:white;font-size:12px}.tabswitch button.active{background:var(--ink);color:white;border-color:var(--ink)}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.notice{background:#f8f3e9;border:1px solid #eee1c9;border-radius:12px;padding:12px;color:#735e3b;font-size:12px}.big-number{font-size:32px;font-weight:800}.divider{height:1px;background:var(--line);margin:14px 0}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{padding:15px 14px}.welcome{margin:17px 0 12px}main{padding:19px 13px 50px}.grid{gap:9px}.card{padding:14px;border-radius:15px}.metric .value{font-size:23px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.exercise{grid-template-columns:75px 1fr}.exercise-art{height:72px}.setrow,.sethead{grid-template-columns:35px 1fr 1fr 66px;gap:5px}.setrow input{padding:7px 5px;font-size:13px}.setrow .btn{padding:7px 5px;font-size:11px}}
+</style>
+</head>
+<body><div class="app">
+<header>
+ <div class="topline"><div class="brand"><div class="logo">✦</div><div><strong>FIT LIFE</strong><small>FITNESS · NUTRITION · WELLNESS</small></div></div><button class="btn small gold" id="installBtn" hidden>Install app</button></div>
+ <div class="welcome"><h1>Your journey, your progress.</h1><p>A calmer, smarter way to build healthy habits.</p></div>
+ <nav id="nav">
+  <button class="active" data-page="dashboard">Overview</button><button data-page="workout">Workout</button><button data-page="library">Exercise library</button><button data-page="nutrition">Nutrition</button><button data-page="activity">Activity</button><button data-page="progress">Progress</button><button data-page="profile">Profile</button>
+ </nav>
+</header>
+<main>
+<section class="page active" id="dashboard">
+ <div class="section-head"><div><h2>Daily overview</h2><p class="sub" id="todayLabel"></p></div><span class="pill">TODAY</span></div>
+ <div class="grid">
+  <div class="card hero metric"><div class="label">Calories eaten</div><div class="value" id="dashEaten">0</div><div class="hint" id="dashTarget">of 1,800 kcal target</div><div class="progress"><span id="dashFoodBar" style="width:0%"></span></div></div>
+  <div class="card metric"><div class="icon">🔥</div><div class="label">Exercise calories</div><div class="value" id="dashBurn">0</div><div class="hint">Estimated active kcal</div></div>
+  <div class="card metric"><div class="icon">🏋️</div><div class="label">Workout sets</div><div class="value" id="dashSets">0 / 0</div><div class="hint">Sets completed today</div></div>
+  <div class="card metric"><div class="icon">💧</div><div class="label">Water</div><div class="value" id="dashWater">0 ml</div><div class="hint">Daily hydration log</div></div>
+ </div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card"><div class="row"><h3 style="margin:0">Nutrition balance</h3><span class="pill">MACROS</span></div><div class="list" style="margin-top:12px" id="dashMacros"></div></div>
+  <div class="card"><div class="row"><h3 style="margin:0">Daily movement</h3><span>👟</span></div><div class="big-number" id="dashSteps">0</div><p class="sub">steps recorded</p><div class="progress"><span id="stepsBar" style="width:0%"></span></div><button class="btn light small" onclick="showPage('activity')">Log activity</button></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="row"><div><h3 style="margin:0">Today's focus</h3><p class="sub">Small actions, consistent progress.</p></div><span>✓</span></div><div class="list" id="checklist"></div></div>
+</section>
+
+<section class="page" id="workout">
+ <div class="section-head"><div><h2>Workout tracker</h2><p class="sub">Track every set, rep, load and rest period.</p></div><button class="btn small" id="newWorkout">New session</button></div>
+ <div class="grid two">
+  <div class="card stack">
+   <div class="field"><label>Choose exercise</label><select id="exerciseSelect"></select></div>
+   <div class="formgrid"><div class="field"><label>Session duration (minutes)</label><input id="workoutMinutes" type="number" min="1" value="45"></div><div class="field"><label>Rest timer (seconds)</label><input id="restSeconds" type="number" min="5" value="60"></div></div>
+   <div class="row"><button class="btn light small" id="addSet">+ Add set</button><button class="btn gold small" id="startRest">Start rest timer</button></div>
+   <div class="row"><strong id="timerDisplay">Rest ready</strong><span class="muted" id="sessionSetCount">0 sets completed</span></div>
+   <div id="setEditor"></div>
+   <button class="btn" id="saveExercise">Save exercise to session</button>
+  </div>
+  <div class="card stack">
+   <div><h3 style="margin:0">Session summary</h3><p class="sub">Your completed training today.</p></div>
+   <div class="grid two"><div><div class="label">Sets completed</div><div class="big-number" id="sumSets">0</div></div><div><div class="label">Total reps</div><div class="big-number" id="sumReps">0</div></div></div>
+   <div><div class="label">Training volume</div><div class="big-number" id="sumVolume">0 kg</div><p class="sub">Total weight × reps, where load was entered.</p></div>
+   <div class="divider"></div><div class="row"><strong>Completed exercises</strong><span class="pill" id="exerciseCount">0</span></div><div class="list" id="sessionLog"><div class="empty">No saved exercises yet. Log your first set.</div></div>
+   <div class="notice">Calories from strength training are estimated from body weight, duration and intensity. They are not a direct measurement and are kept separate from food calories.</div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="library">
+ <div class="section-head"><div><h2>Exercise library</h2><p class="sub">Learn the movement, muscles worked and useful cues.</p></div></div>
+ <div class="row" style="margin-bottom:13px"><input id="librarySearch" placeholder="Search exercises..." style="max-width:340px"><select id="libraryFilter" style="max-width:180px"><option>All</option><option>Strength</option><option>Cardio</option><option>Mobility</option></select></div>
+ <div class="card" id="libraryList"></div>
+</section>
+
+<section class="page" id="nutrition">
+ <div class="section-head"><div><h2>Nutrition diary</h2><p class="sub">Log meals and monitor calories and macros.</p></div><span class="pill">FOOD LOG</span></div>
+ <div class="grid">
+  <div class="card metric"><div class="label">Calories eaten</div><div class="value" id="foodCalories">0</div><div class="hint">kcal today</div></div>
+  <div class="card metric"><div class="label">Protein</div><div class="value" id="foodProtein">0 g</div><div class="hint">Recorded today</div></div>
+  <div class="card metric"><div class="label">Carbohydrates</div><div class="value" id="foodCarbs">0 g</div><div class="hint">Recorded today</div></div>
+  <div class="card metric"><div class="label">Fat</div><div class="value" id="foodFat">0 g</div><div class="hint">Recorded today</div></div>
+ </div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card stack"><h3 style="margin:0">Add food</h3><div class="field"><label>Food / meal name</label><input id="foodName" placeholder="e.g. dal, rice, banana"></div><div class="formgrid"><div class="field"><label>Calories (kcal)</label><input id="foodKcal" type="number" min="0" placeholder="e.g. 250"></div><div class="field"><label>Meal</label><select id="foodMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><div class="field"><label>Protein (g)</label><input id="foodP" type="number" min="0" value="0"></div><div class="field"><label>Carbs (g)</label><input id="foodC" type="number" min="0" value="0"></div><div class="field"><label>Fat (g)</label><input id="foodF" type="number" min="0" value="0"></div></div><button class="btn" id="addFood">Add to diary</button><p class="sub">Enter nutrition from a food label or reliable food database. Values are not guessed automatically.</p></div>
+  <div class="card"><div class="row"><h3 style="margin:0">Today's meals</h3><span class="pill" id="mealCount">0 entries</span></div><div id="foodLog" class="list" style="margin-top:10px"><div class="empty">No food logged today.</div></div></div>
+ </div>
+</section>
+
+<section class="page" id="activity">
+ <div class="section-head"><div><h2>Activity & cardio</h2><p class="sub">Log walking, running, cycling and other movement.</p></div></div>
+ <div class="grid two">
+  <div class="card stack"><h3 style="margin:0">Add cardio session</h3><div class="field"><label>Activity</label><select id="cardioType"><option value="walking">Walking</option><option value="brisk">Brisk walking</option><option value="running">Running</option><option value="cycling">Cycling</option><option value="treadmill">Treadmill</option><option value="zumba">Zumba / aerobics</option><option value="swimming">Swimming</option></select></div><div class="formgrid"><div class="field"><label>Duration (minutes)</label><input id="cardioMinutes" type="number" value="30" min="1"></div><div class="field"><label>Distance (km, optional)</label><input id="cardioDistance" type="number" min="0" step=".1" placeholder="0"></div></div><div class="field"><label>Intensity</label><select id="cardioIntensity"><option value=".8">Light</option><option value="1">Moderate</option><option value="1.2">Vigorous</option></select></div><button class="btn" id="addCardio">Save activity & estimate calories</button><div class="notice">Estimates use MET-based calculations and can differ from actual energy expenditure.</div></div>
+  <div class="card stack"><h3 style="margin:0">Daily movement</h3><div class="field"><label>Steps today</label><input id="stepsInput" type="number" min="0" value="0"></div><button class="btn light" id="saveSteps">Save steps</button><div class="divider"></div><div class="field"><label>Water consumed (ml)</label><input id="waterInput" type="number" min="0" value="0"></div><div class="row"><button class="btn light small" id="water250">+250 ml</button><button class="btn light small" id="water500">+500 ml</button><button class="btn small" id="saveWater">Save water</button></div><div class="big-number" id="waterSummary">0 ml</div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="row"><h3 style="margin:0">Activity history</h3><span class="pill" id="burnTotal">0 kcal</span></div><div id="activityLog" class="list"><div class="empty">No activities logged yet.</div></div></div>
+</section>
+
+<section class="page" id="progress">
+ <div class="section-head"><div><h2>Progress & records</h2><p class="sub">Review trends, not just one day's result.</p></div></div>
+ <div class="grid two">
+  <div class="card stack"><h3 style="margin:0">Weight check-in</h3><div class="field"><label>Weight (kg)</label><input id="weightInput" type="number" min="1" step=".1" placeholder="Enter current weight"></div><button class="btn" id="saveWeight">Save weigh-in</button><div id="weightHistory" class="list"><div class="empty">No weigh-ins recorded.</div></div></div>
+  <div class="card stack"><h3 style="margin:0">Personal records</h3><p class="sub">Best logged working set by exercise.</p><div id="recordsList" class="list"><div class="empty">Complete and save sets to build your records.</div></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 style="margin:0">Weekly snapshot</h3><p class="sub">This device's recorded totals.</p><div class="grid three" style="margin-top:12px"><div><div class="label">Food entries</div><div class="big-number" id="weeklyFoods">0</div></div><div><div class="label">Workout sets</div><div class="big-number" id="weeklySets">0</div></div><div><div class="label">Cardio sessions</div><div class="big-number" id="weeklyCardio">0</div></div></div></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="section-head"><div><h2>Profile & calorie calculator</h2><p class="sub">Personalise estimates with your own details.</p></div></div>
+ <div class="grid two">
+  <div class="card stack"><h3 style="margin:0">Your details</h3><div class="formgrid"><div class="field"><label>Age</label><input id="age" type="number" min="15" value="21"></div><div class="field"><label>Sex used for BMR equation</label><select id="sex"><option value="female">Female</option><option value="male">Male</option></select></div><div class="field"><label>Weight (kg)</label><input id="profileWeight" type="number" min="1" step=".1" value="85"></div><div class="field"><label>Height (cm)</label><input id="height" type="number" min="1" value="158"></div><div class="field full"><label>Activity level</label><select id="activityLevel"><option value="1.2">Sedentary — mostly sitting</option><option value="1.375">Light — exercise 1–3 days/week</option><option value="1.55">Moderate — exercise 3–5 days/week</option><option value="1.725">High — exercise 6–7 days/week</option><option value="1.9">Very high — intense physical activity</option></select></div><div class="field full"><label>Goal</label><select id="goal"><option value="lose">Lose weight gradually</option><option value="maintain">Maintain weight</option><option value="gain">Gain weight</option></select></div></div><button class="btn" id="saveProfile">Save profile & calculate</button></div>
+  <div class="card stack"><h3 style="margin:0">Your energy estimates</h3><div><div class="label">BMR — resting energy estimate</div><div class="big-number" id="bmr">— kcal</div></div><div class="divider"></div><div><div class="label">TDEE — estimated maintenance</div><div class="big-number" id="tdee">— kcal</div></div><div class="divider"></div><div><div class="label">Suggested daily calorie target</div><div class="big-number" id="target">— kcal</div></div><p class="sub" id="calcNote">Estimates use the Mifflin–St Jeor equation. Review with a qualified professional if you have medical or nutritional needs.</p></div>
+ </div>
+ <div class="notice" style="margin-top:14px"><strong>Privacy and data:</strong> This prototype stores entries locally in this browser on this device. It does not create user accounts or sync data to the cloud. Do not use a shared device for private health information.</div>
+</section>
+</main>
+<footer>FIT LIFE · A personal wellness companion · Prototype build</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const defaultState={profile:{age:21,sex:"female",weight:85,height:158,activity:1.2,goal:"lose"},foods:[],workouts:[],cardio:[],weights:[],steps:{},water:{}};
+let state;
+try{state={...defaultState,...JSON.parse(localStorage.getItem("fitlife-v1")||"{}")};state.profile={...defaultState.profile,...state.profile};}catch(e){state=structuredClone(defaultState)}
+function save(){localStorage.setItem("fitlife-v1",JSON.stringify(state));renderAll()}
+function todays(arr){return arr.filter(x=>x.date===today())}
+const exerciseData=[
+{name:"Bodyweight squat",group:"Strength",muscles:"Quadriceps · Glutes · Core",sets:3,reps:12,gear:"Bodyweight",cue:"Stand about shoulder-width apart. Brace your core, sit hips down and back, keep heels grounded, then stand tall.",mistake:"Letting knees collapse inward or lifting the heels.",emoji:"🦵"},
+{name:"Dumbbell squat",group:"Strength",muscles:"Quadriceps · Glutes",sets:3,reps:10,gear:"Dumbbells",cue:"Hold dumbbells by your sides. Brace, lower under control and keep your knees tracking in line with your toes.",mistake:"Rushing the descent or rounding the back.",emoji:"🏋️"},
+{name:"Dumbbell row",group:"Strength",muscles:"Back · Biceps",sets:3,reps:12,gear:"Dumbbell",cue:"Hinge at the hips with a neutral spine. Pull the elbow toward your hip, pause, then lower slowly.",mistake:"Twisting the torso or shrugging the shoulder.",emoji:"💪"},
+{name:"Glute bridge",group:"Strength",muscles:"Glutes · Hamstrings",sets:3,reps:15,gear:"Mat",cue:"Lie on your back with knees bent. Brace, press through your feet and lift hips until shoulders, hips and knees align.",mistake:"Overarching the lower back at the top.",emoji:"🌉"},
+{name:"Shoulder press",group:"Strength",muscles:"Shoulders · Triceps",sets:3,reps:10,gear:"Dumbbells",cue:"Start weights at shoulder height. Brace your trunk and press overhead without arching your lower back.",mistake:"Using momentum or flaring the ribs.",emoji:"🙌"},
+{name:"Push-up",group:"Strength",muscles:"Chest · Shoulders · Triceps",sets:3,reps:8,gear:"Bodyweight",cue:"Keep a straight line from head to heels. Lower chest with control and press the floor away. Use an incline if needed.",mistake:"Sagging hips or craning the neck.",emoji:"🤸"},
+{name:"Plank",group:"Strength",muscles:"Core · Shoulders",sets:3,reps:30,gear:"Mat",cue:"Rest on forearms and toes. Keep ribs tucked, glutes engaged and body in a straight line. Hold for seconds.",mistake:"Dropping hips or holding your breath.",emoji:"🧘"},
+{name:"Treadmill walk",group:"Cardio",muscles:"Cardiovascular · Legs",sets:1,reps:20,gear:"Treadmill",cue:"Walk tall, use a pace you can sustain and increase speed or incline gradually.",mistake:"Holding the rails tightly or increasing intensity too quickly.",emoji:"🚶"},
+{name:"Brisk walk",group:"Cardio",muscles:"Cardiovascular · Legs",sets:1,reps:30,gear:"None",cue:"Walk at a purposeful pace while still being able to speak in short sentences.",mistake:"Starting too fast without a warm-up.",emoji:"👟"},
+{name:"Zumba / aerobics",group:"Cardio",muscles:"Full body · Cardiovascular",sets:1,reps:30,gear:"None",cue:"Follow low-impact options when needed. Keep movements controlled and take breaks to hydrate.",mistake:"Forcing jumps or pivots when fatigued.",emoji:"💃"},
+{name:"Cat-cow mobility",group:"Mobility",muscles:"Spine · Core",sets:2,reps:10,gear:"Mat",cue:"On hands and knees, gently round the back then extend it while moving with your breath.",mistake:"Forcing the range or moving through pain.",emoji:"🐈"},
+{name:"Hamstring stretch",group:"Mobility",muscles:"Hamstrings",sets:2,reps:30,gear:"Mat",cue:"Extend one leg and hinge gently from the hips until you feel a mild stretch. Hold and breathe.",mistake:"Bouncing or pushing into pain.",emoji:"🧘"}
+];
+function calc(){let p=state.profile;let bmr=10*p.weight+6.25*p.height-5*p.age+(p.sex==="male"?5:-161);let tdee=bmr*p.activity;let target=tdee+(p.goal==="lose"?-400:p.goal==="gain"?300:0);return {bmr:Math.round(bmr),tdee:Math.round(tdee),target:Math.max(1200,Math.round(target))}}
+function foodsToday(){return todays(state.foods)}
+function exerciseBurn(type,mins,intensity){let met={walking:3.3,brisk:4.3,running:8.3,cycling:6.8,treadmill:4.5,zumba:6.5,swimming:6}[type]||4;return Math.round(met*3.5*state.profile.weight/200*mins*intensity)}
+function strengthBurn(mins){return Math.round(3.5*3.5*state.profile.weight/200*mins)}
+function workoutToday(){return todays(state.workouts)}
+function totals(){let f=foodsToday();return {k:f.reduce((a,x)=>a+x.kcal,0),p:f.reduce((a,x)=>a+x.p,0),c:f.reduce((a,x)=>a+x.c,0),fat:f.reduce((a,x)=>a+x.f,0)}}
+function allSets(){return workoutToday().flatMap(w=>w.sets.map(s=>({...s,exercise:w.exercise})))}
+function renderAll(){renderDashboard();renderNutrition();renderWorkout();renderActivity();renderProgress();renderProfile();renderLibrary()}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"})}
+$("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b)showPage(b.dataset.page)});
+$("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+function renderDashboard(){let t=totals(),tar=calc().target,sets=allSets(),burn=todays(state.cardio).reduce((a,x)=>a+x.burn,0)+workoutToday().reduce((a,x)=>a+x.burn,0),steps=state.steps[today()]||0,water=state.water[today()]||0;
+$("dashEaten").textContent=t.k.toLocaleString();$("dashTarget").textContent=`of ${tar.toLocaleString()} kcal target`;$("dashFoodBar").style.width=Math.min(100,t.k/tar*100)+"%";$("dashBurn").textContent=burn.toLocaleString();$("dashSets").textContent=`${sets.filter(s=>s.done).length} / ${sets.length}`;$("dashWater").textContent=water.toLocaleString()+" ml";$("dashSteps").textContent=steps.toLocaleString();$("stepsBar").style.width=Math.min(100,steps/8000*100)+"%";
+let macros=[["Protein",t.p,"g",100],["Carbs",t.c,"g",250],["Fat",t.fat,"g",70]];$("dashMacros").innerHTML=macros.map(m=>`<div><div class="row"><span>${m[0]}</span><strong>${m[1]} ${m[2]}</strong></div><div class="progress"><span style="width:${Math.min(100,m[1]/m[3]*100)}%;background:#397d68"></span></div></div>`).join("");
+let checks=[["Log at least one meal",foodsToday().length>0,"nutrition"],["Complete a workout set",sets.some(s=>s.done),"workout"],["Record daily steps",steps>0,"activity"],["Drink water",water>0,"activity"]];$("checklist").innerHTML=checks.map(c=>`<div class="item"><span>${c[0]}</span><span class="pill">${c[1]?"Done":"To do"}</span></div>`).join("")}
+function renderNutrition(){let t=totals();$("foodCalories").textContent=t.k.toLocaleString();$("foodProtein").textContent=t.p+" g";$("foodCarbs").textContent=t.c+" g";$("foodFat").textContent=t.fat+" g";$("mealCount").textContent=foodsToday().length+" entries";$("foodLog").innerHTML=foodsToday().length?foodsToday().map(f=>`<div class="item"><div><strong>${esc(f.name)}</strong><small>${f.meal} · P ${f.p}g · C ${f.c}g · F ${f.f}g</small></div><div style="text-align:right"><strong>${f.kcal} kcal</strong><button class="btn danger small" onclick="deleteFood('${f.id}')">Remove</button></div></div>`).join(""):'<div class="empty">No food logged today.</div>'}
+function deleteFood(id){state.foods=state.foods.filter(x=>x.id!==id);save()}
+$("addFood").onclick=()=>{let name=$("foodName").value.trim(),kcal=+$("foodKcal").value;if(!name||kcal<0||!$("foodKcal").value)return alert("Enter a food name and calorie value.");state.foods.push({id:crypto.randomUUID(),date:today(),name,kcal,meal:$("foodMeal").value,p:Math.max(0,+$("foodP").value),c:Math.max(0,+$("foodC").value),f:Math.max(0,+$("foodF").value)});["foodName","foodKcal"].forEach(x=>$(x).value="");["foodP","foodC","foodF"].forEach(x=>$(x).value="0");save()}
+let selectedExercise=exerciseData[0],draftSets=[];
+function setupWorkout(){let sel=$("exerciseSelect");sel.innerHTML=exerciseData.filter(e=>e.group==="Strength").map(e=>`<option>${e.name}</option>`).join("");selectedExercise=exerciseData[0];makeDraft();sel.onchange=()=>{selectedExercise=exerciseData.find(e=>e.name===sel.value);makeDraft()};$("addSet").onclick=()=>{draftSets.push({reps:selectedExercise.reps,kg:0,done:false});renderDraft()};$("saveExercise").onclick=saveExercise}
+function makeDraft(){draftSets=Array.from({length:selectedExercise.sets},()=>({reps:selectedExercise.reps,kg:0,done:false}));renderDraft()}
+function renderDraft(){$("setEditor").innerHTML='<div class="sethead"><span>Set</span><span>Reps</span><span>Weight kg</span><span>Done</span></div>'+draftSets.map((s,i)=>`<div class="setrow"><strong>${i+1}</strong><input type="number" min="0" value="${s.reps}" data-i="${i}" data-key="reps"><input type="number" min="0" step=".5" value="${s.kg}" data-i="${i}" data-key="kg"><input class="check" type="checkbox" ${s.done?"checked":""} data-i="${i}" data-key="done"></div>`).join("");$("setEditor").querySelectorAll("input").forEach(inp=>inp.onchange=()=>{let i=+inp.dataset.i,k=inp.dataset.key;draftSets[i][k]=k==="done"?inp.checked:+inp.value;renderWorkout()})}
+function saveExercise(){if(!draftSets.some(s=>s.done))return alert("Mark at least one set as completed before saving.");let sets=draftSets.map(s=>({...s,reps:+s.reps,kg:+s.kg}));let mins=Math.max(1,+$("workoutMinutes").value||1);state.workouts.push({id:crypto.randomUUID(),date:today(),exercise:selectedExercise.name,sets,burn:strengthBurn(mins),minutes:mins});makeDraft();save()}
+function renderWorkout(){let sets=allSets(),done=sets.filter(s=>s.done),reps=done.reduce((a,s)=>a+(+s.reps||0),0),vol=done.reduce((a,s)=>a+(+s.reps||0)*(+s.kg||0),0);$("sumSets").textContent=done.length;$("sumReps").textContent=reps;$("sumVolume").textContent=Math.round(vol).toLocaleString()+" kg";$("sessionSetCount").textContent=done.length+" sets completed";$("exerciseCount").textContent=workoutToday().length;$("sessionLog").innerHTML=workoutToday().length?workoutToday().map(w=>`<div class="item"><div><strong>${esc(w.exercise)}</strong><small>${w.sets.filter(s=>s.done).length}/${w.sets.length} sets · ${w.minutes} min</small></div><strong>${w.burn} kcal*</strong></div>`).join(""):'<div class="empty">No saved exercises yet. Log your first set.</div>'}
+$("newWorkout").onclick=()=>{if(confirm("Start a fresh workout draft? Your saved workout history will remain.")){makeDraft();showPage("workout")}}
+let timerInt=null,timerLeft=0;$("startRest").onclick=()=>{clearInterval(timerInt);timerLeft=Math.max(5,+$("restSeconds").value||60);$("timerDisplay").textContent=`${timerLeft}s remaining`;timerInt=setInterval(()=>{timerLeft--;$("timerDisplay").textContent=timerLeft>0?`${timerLeft}s remaining`:"Rest complete";if(timerLeft<=0){clearInterval(timerInt);if(navigator.vibrate)navigator.vibrate(250)}},1000)}
+function renderLibrary(){let q=$("librarySearch").value.toLowerCase(),f=$("libraryFilter").value;let arr=exerciseData.filter(e=>(f==="All"||e.group===f)&&(e.name+" "+e.muscles+" "+e.gear).toLowerCase().includes(q));$("libraryList").innerHTML=arr.map((e,i)=>`<div class="exercise"><div class="exercise-art">${e.emoji}</div><div><div class="row"><strong>${e.name}</strong><span class="pill">${e.group}</span></div><small class="muted">${e.muscles} · ${e.gear}</small><p style="font-size:12px;margin:6px 0">${e.cue}</p><small class="muted"><b>Common mistake:</b> ${e.mistake}</small><div style="margin-top:8px"><button class="btn light small" onclick="addFromLibrary('${e.name.replace(/'/g,"\\'")}')">Track this exercise</button></div></div></div>`).join("")||'<div class="empty">No matching exercises.</div>'}
+$("librarySearch").oninput=renderLibrary;$("libraryFilter").onchange=renderLibrary;
+function addFromLibrary(name){let e=exerciseData.find(x=>x.name===name);if(!e)return;let opt=[...$("exerciseSelect").options].find(o=>o.text===name);if(!opt&&e.group==="Strength"){let o=document.createElement("option");o.text=name;$("exerciseSelect").add(o)}if(e.group==="Strength"){$("exerciseSelect").value=name;$("exerciseSelect").dispatchEvent(new Event("change"))}else alert("For cardio or mobility, log the activity under Activity. You can also add strength exercises to the workout tracker.");showPage(e.group==="Strength"?"workout":"activity")}
+function renderActivity(){let cards=todays(state.cardio),ws=workoutToday(),burn=cards.reduce((a,x)=>a+x.burn,0)+ws.reduce((a,x)=>a+x.burn,0);$("stepsInput").value=state.steps[today()]||0;$("waterInput").value=state.water[today()]||0;$("waterSummary").textContent=(state.water[today()]||0).toLocaleString()+" ml";$("burnTotal").textContent=burn+" kcal estimated";$("activityLog").innerHTML=cards.length?cards.map(x=>`<div class="item"><div><strong>${x.name}</strong><small>${x.minutes} min · ${x.distance?x.distance+" km · ":""}${x.intensity} intensity</small></div><strong>${x.burn} kcal</strong></div>`).join(""):'<div class="empty">No cardio activities logged yet.</div>'}
+$("addCardio").onclick=()=>{let type=$("cardioType").value,mins=+$("cardioMinutes").value;if(mins<=0)return alert("Enter a valid duration.");let burn=exerciseBurn(type,mins,+$("cardioIntensity").value);let names={walking:"Walking",brisk:"Brisk walking",running:"Running",cycling:"Cycling",treadmill:"Treadmill",zumba:"Zumba / aerobics",swimming:"Swimming"};state.cardio.push({id:crypto.randomUUID(),date:today(),name:names[type],minutes:mins,distance:+$("cardioDistance").value||0,intensity:$("cardioIntensity").selectedOptions[0].text,burn});save();alert(`Saved. Estimated burn: ${burn} kcal.`)}
+$("saveSteps").onclick=()=>{state.steps[today()]=Math.max(0,+$("stepsInput").value);save()};$("saveWater").onclick=()=>{state.water[today()]=Math.max(0,+$("waterInput").value);save()};$("water250").onclick=()=>{$("waterInput").value=+$("waterInput").value+250};$("water500").onclick=()=>{$("waterInput").value=+$("waterInput").value+500};
+function renderProgress(){let weights=state.weights;$("weightHistory").innerHTML=weights.length?weights.slice().reverse().map(w=>`<div class="item"><span>${new Date(w.date+"T12:00:00").toLocaleDateString()}</span><strong>${w.kg} kg</strong></div>`).join(""):'<div class="empty">No weigh-ins recorded.</div>';let best={};state.workouts.forEach(w=>w.sets.filter(s=>s.done).forEach(s=>{let v=+s.kg||0;if(!best[w.exercise]||v>best[w.exercise].kg)best[w.exercise]={kg:v,reps:s.reps}}));$("recordsList").innerHTML=Object.keys(best).length?Object.entries(best).map(([n,v])=>`<div class="item"><div><strong>${esc(n)}</strong><small>${v.reps} reps</small></div><strong>${v.kg} kg</strong></div>`).join(""):'<div class="empty">No records yet.</div>';$("weeklyFoods").textContent=state.foods.filter(x=>within7(x.date)).length;$("weeklySets").textContent=state.workouts.filter(x=>within7(x.date)).reduce((a,w)=>a+w.sets.filter(s=>s.done).length,0);$("weeklyCardio").textContent=state.cardio.filter(x=>within7(x.date)).length}
+function within7(d){return (Date.now()-new Date(d+"T12:00:00").getTime())<7*86400000}
+$("saveWeight").onclick=()=>{let kg=+$("weightInput").value;if(kg<=0)return alert("Enter a valid weight.");state.weights.push({date:today(),kg});state.profile.weight=kg;$("profileWeight").value=kg;save();$("weightInput").value=""}
+function renderProfile(){let p=state.profile,c=calc();$("age").value=p.age;$("sex").value=p.sex;$("profileWeight").value=p.weight;$("height").value=p.height;$("activityLevel").value=p.activity;$("goal").value=p.goal;$("bmr").textContent=c.bmr.toLocaleString()+" kcal";$("tdee").textContent=c.tdee.toLocaleString()+" kcal";$("target").textContent=c.target.toLocaleString()+" kcal"}
+$("saveProfile").onclick=()=>{let p={age:+$("age").value,sex:$("sex").value,weight:+$("profileWeight").value,height:+$("height").value,activity:+$("activityLevel").value,goal:$("goal").value};if(!p.age||!p.weight||!p.height)return alert("Complete age, weight and height.");state.profile=p;save()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+setupWorkout();renderAll();
+let deferredPrompt;$("installBtn").hidden=true;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").hidden=false});$("installBtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;$("installBtn").hidden=true}};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

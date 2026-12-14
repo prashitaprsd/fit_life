@@ -1,0 +1,9 @@
+{
+  "name": "FIT LIFE — Fitness & Nutrition",
+  "short_name": "FIT LIFE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f1",
+  "theme_color": "#172b27",
+  "description": "Workout, nutrition, calorie and progress tracker"
+}
